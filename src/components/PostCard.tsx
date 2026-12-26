@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./PostCard.module.css";
 
@@ -21,7 +22,13 @@ export default function PostCard({ slug, title, thumbnailUrl, date }: PostCardPr
     <Link href={`/posts/${slug}`} className={styles.card}>
       <div className={styles.imageWrapper}>
         {thumbnailUrl ? (
-          <img src={thumbnailUrl} alt={title} className={styles.image} />
+          <Image
+            src={thumbnailUrl}
+            alt={title}
+            fill
+            sizes="(max-width: 679px) 100vw, (max-width: 1027px) 50vw, 360px"
+            className={styles.image}
+          />
         ) : (
           <div className={styles.image} style={{ background: "var(--primary-color)", opacity: 0.2 }} />
         )}

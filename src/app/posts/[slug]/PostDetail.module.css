@@ -13,9 +13,9 @@
 }
 
 .thumbnail {
-  max-width: 100%;
-  max-height: 600px;
-  width: auto;
+  --max-h: 600px;
+  /* Tính rõ bề rộng: srcset làm width: auto sai trên màn hình retina */
+  width: min(100%, calc(var(--w) * 1px), calc(var(--max-h) * var(--w) / var(--h)));
   height: auto;
   object-fit: contain;
   border-radius: 20px;
@@ -40,7 +40,7 @@
   }
 
   .thumbnail {
-    max-height: 480px;
+    --max-h: 480px;
     border-radius: 14px;
   }
 
