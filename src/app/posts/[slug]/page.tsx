@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import styles from "./PostDetail.module.css";
@@ -29,6 +31,12 @@ export default async function PostDetail(props: { params: Params }) {
   }
 
   const thumbnailUrl = post.thumbnail?.url;
+  const thumbnailWidth = post.thumbnail?.width || 1200;
+  const thumbnailHeight = post.thumbnail?.height || 800;
+  // Bề rộng hiển thị tối đa khi ảnh bị giới hạn cao 600px (xem .thumbnail)
+  const thumbnailDisplayWidth = Math.round(
+    Math.min(1104, thumbnailWidth, (600 * thumbnailWidth) / thumbnailHeight)
+  );
   const formattedDate = formatDate(post.createdAt);
 
   return (
@@ -47,7 +55,17 @@ export default async function PostDetail(props: { params: Params }) {
 
       {thumbnailUrl && (
         <div className={styles.thumbnailWrapper}>
-          <img src={thumbnailUrl} alt={post.title} className={styles.thumbnail} />
+          <Image
+            src={thumbnailUrl}
+            alt={post.title}
+            width={thumbnailWidth}
+            height={thumbnailHeight}
+            sizes={`min(100vw, ${thumbnailDisplayWidth}px)`}
+            loading="eager"
+            fetchPriority="high"
+            className={styles.thumbnail}
+            style={{ "--w": thumbnailWidth, "--h": thumbnailHeight } as CSSProperties}
+          />
         </div>
       )}
 

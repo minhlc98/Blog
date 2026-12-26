@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { LoveStats } from "@/lib/loveDate";
 import type { Season } from "@/lib/season";
@@ -43,7 +44,7 @@ export default function Banner({ title, thumbnailUrl, photos = [], season = "def
         <div className={styles.polaroids}>
           {photos.slice(0, 4).map((photo) => (
             <Link key={photo.slug} href={`/posts/${photo.slug}`} className={styles.polaroid}>
-              <img src={photo.url} alt="" loading="lazy" className={styles.polaroidImage} />
+              <Image src={photo.url} alt="" width={180} height={180} className={styles.polaroidImage} />
               <span className={styles.polaroidCaption}>{photo.title}</span>
             </Link>
           ))}
