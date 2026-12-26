@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import styles from "./PostDetail.module.css";
 
 import axiosInstance from "@/lib/axios";
+import { formatDate } from "@/lib/formatDate";
 
 async function getPostBySlug(slug: string) {
   try {
@@ -36,11 +37,7 @@ export default async function PostDetail(props: { params: Params }) {
   const thumbnailDisplayWidth = Math.round(
     Math.min(1104, thumbnailWidth, (600 * thumbnailWidth) / thumbnailHeight)
   );
-  const formattedDate = new Date(post.createdAt).toLocaleDateString("vi-VN", {
-    year: "numeric",
-    month: "long",
-    day: "numeric",
-  });
+  const formattedDate = formatDate(post.createdAt);
 
   return (
     <article className={`glass ${styles.article}`}>

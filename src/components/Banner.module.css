@@ -19,6 +19,11 @@
   line-height: 1.2;
 }
 
+.frame {
+  position: relative;
+  display: flex;
+}
+
 .imageWrapper {
   width: 400px;
   height: 400px;
@@ -48,4 +53,96 @@
     width: 280px;
     height: 280px;
   }
+}
+
+.milestone {
+  padding: 0.5rem 1.25rem;
+  border: 1px solid var(--card-border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.polaroids {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .polaroids {
+    display: block;
+  }
+}
+
+.polaroid {
+  position: absolute;
+  width: 15%;
+  padding: 10px 10px 8px;
+  background: #fff;
+  border-radius: 4px;
+  box-shadow: 0 8px 20px rgba(200, 100, 150, 0.25);
+  transform: rotate(var(--tilt));
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Miếng băng dính */
+.polaroid::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 64px;
+  height: 20px;
+  background: rgba(255, 170, 200, 0.6);
+  transform: translateX(-50%) rotate(-3deg);
+}
+
+.polaroid:nth-child(1) {
+  --tilt: -8deg;
+  top: 9%;
+  left: 4%;
+}
+
+.polaroid:nth-child(2) {
+  --tilt: 7deg;
+  top: 9%;
+  right: 4%;
+}
+
+.polaroid:nth-child(3) {
+  --tilt: 5deg;
+  bottom: 9%;
+  left: 13.5%;
+}
+
+.polaroid:nth-child(4) {
+  --tilt: -6deg;
+  bottom: 9%;
+  right: 13.5%;
+}
+
+.polaroid:hover,
+.polaroid:focus-visible {
+  transform: rotate(0deg) scale(1.08);
+  box-shadow: 0 14px 30px rgba(200, 100, 150, 0.4);
+  z-index: 1;
+}
+
+.polaroidImage {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.polaroidCaption {
+  display: block;
+  margin-top: 8px;
+  overflow: hidden;
+  font-family: var(--font-heading);
+  font-size: 1rem;
+  color: #5c2040; /* nền polaroid luôn trắng, kể cả dark mode */
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
