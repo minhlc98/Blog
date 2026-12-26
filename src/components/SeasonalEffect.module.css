@@ -1,0 +1,63 @@
+.container {
+  --snow-color: #9ccbee;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  .container {
+    --snow-color: #fff;
+  }
+}
+
+/* Dịp lễ: rơi phía trước nội dung cho rõ, trừ trang bài viết để không che chữ */
+:global(body):not(:has(article)) .container:not([data-season="default"]) {
+  z-index: 2;
+}
+
+.item {
+  position: absolute;
+  top: -10%;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+.item svg {
+  display: block;
+  width: 100%;
+}
+
+/* Bông tuyết tròn, mềm; viền bóng xanh nhạt để nổi trên nền sáng */
+.snowball {
+  width: 55%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 45%, #e3f0fb);
+  box-shadow: 0 1px 5px rgba(110, 150, 205, 0.5);
+}
+
+@keyframes fall {
+  from {
+    transform: translate(0, 0) rotate(0deg);
+  }
+
+  to {
+    transform: translate(var(--drift), 115vh) rotate(var(--spin));
+  }
+}
+
+/* Giảm số lượng trên điện thoại cho nhẹ máy */
+@media (max-width: 768px) {
+  .item:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .container {
+    display: none;
+  }
+}

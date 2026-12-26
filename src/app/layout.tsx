@@ -1,6 +1,7 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import "./globals.css";
-import FallingFlowers from "@/components/FallingFlowers";
+import SeasonalEffect from "@/components/SeasonalEffect";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
@@ -16,7 +17,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body>
-        <FallingFlowers />
+        <Suspense fallback={null}>
+          <SeasonalEffect />
+        </Suspense>
         <main className="main-content">
           {children}
         </main>

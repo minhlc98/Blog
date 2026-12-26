@@ -1,5 +1,6 @@
 import Link from "next/link";
 import styles from "./PostCard.module.css";
+import { formatDate } from "@/lib/formatDate";
 
 interface PostCardProps {
   id: number;
@@ -10,11 +11,7 @@ interface PostCardProps {
 }
 
 export default function PostCard({ slug, title, thumbnailUrl, date }: PostCardProps) {
-  const formattedDate = new Date(date).toLocaleDateString("vi-VN", {
-    year: "numeric",
-    month: "numeric",
-    day: "numeric",
-  });
+  const formattedDate = formatDate(date);
   const readMoreText = "Đọc bài viết";
 
   return (

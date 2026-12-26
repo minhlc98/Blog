@@ -1,0 +1,51 @@
+.lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  pointer-events: none;
+}
+
+.lights svg {
+  flex: 1;
+  min-width: 0;
+}
+
+.bulb {
+  animation: twinkle 2.4s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.hat {
+  position: absolute;
+  top: -44px;
+  left: -48px;
+  z-index: 1;
+  width: 104px;
+  transform: rotate(-24deg);
+  pointer-events: none;
+}
+
+@media (max-width: 768px) {
+  .lights svg:nth-child(n + 4) {
+    display: none;
+  }
+
+  .hat {
+    top: -30px;
+    left: -26px;
+    width: 72px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb {
+    animation: none;
+  }
+}

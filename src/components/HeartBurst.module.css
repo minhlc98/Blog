@@ -1,0 +1,68 @@
+.button {
+  position: relative;
+  padding: 0;
+  border: none;
+  border-radius: 30px;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation; /* bấm nhanh trên điện thoại không bị zoom */
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button:focus-visible {
+  outline: 3px solid var(--primary-color);
+  outline-offset: 4px;
+}
+
+.content {
+  display: block;
+}
+
+.hearts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.heart {
+  position: absolute;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  fill: currentColor;
+  animation: burst var(--duration) ease-out forwards;
+}
+
+@keyframes burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.3);
+  }
+
+  25% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rotate)) scale(1);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heart {
+    margin-left: calc(var(--size) / -2 + var(--dx) / 3);
+    margin-top: calc(var(--size) / -2 + var(--dy) / 3);
+    animation-name: fade;
+  }
+}
