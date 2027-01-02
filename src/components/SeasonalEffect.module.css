@@ -26,11 +26,12 @@
 }
 
 .container[data-season="default"] .item {
-  opacity: 0.48;
+  opacity: 0.66;
+  filter: drop-shadow(0 1px 3px rgba(207, 73, 117, 0.2));
 }
 
-.container[data-season="default"] .item:nth-child(3n) {
-  opacity: 0.28;
+.container[data-season="default"] .item:nth-child(4n) {
+  opacity: 0.42;
 }
 
 .item svg {
