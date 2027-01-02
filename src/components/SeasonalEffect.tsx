@@ -34,7 +34,14 @@ const snowflake = (
 const snowball = <div className={styles.snowball} />;
 
 const EFFECTS: Record<Season, { shapes: ReactNode[]; colors: string[]; count: number; spin: number; minSize: number; duration: number }> = {
-  default: { shapes: [petal, heart], colors: ["#f3a9bd", "#f7c7c9", "#fff0e8", "#e9b6c8"], count: 10, spin: 90, minSize: 7, duration: 18 },
+  default: {
+    shapes: [heart, heart, petal],
+    colors: ["#ff6f91", "#ff91aa", "#f3a9bd", "#ffd1dc", "#fff0e8"],
+    count: 20,
+    spin: 42,
+    minSize: 10,
+    duration: 22,
+  },
   // Hoa đào xen hoa mai
   tet: { shapes: [blossom], colors: ["#ff8fb8", "#ff6b9e", "#ffc531"], count: 26, spin: 360, minSize: 16, duration: 10 },
   valentine: { shapes: [heart], colors: ["#ff6b9e", "#ff4d6d", "#ff9fc0"], count: 26, spin: 40, minSize: 16, duration: 10 },
