@@ -2,10 +2,9 @@ import type { CSSProperties, ReactNode } from "react";
 import { getSeason, type Season } from "@/lib/season";
 import styles from "./SeasonalEffect.module.css";
 
-const flower = (
-  <svg viewBox="0 0 512 512" fill="currentColor">
-    <path d="M256 0C256 0 292.9 83.1 350.3 140.4C407.7 197.8 490.8 234.7 490.8 234.7C490.8 234.7 407.7 271.6 350.3 328.9C292.9 386.3 256 469.3 256 469.3C256 469.3 219.1 386.3 161.7 328.9C104.3 271.6 21.2 234.7 21.2 234.7C21.2 234.7 104.3 197.8 161.7 140.4C219.1 83.1 256 0 256 0Z" opacity="0.8" />
-    <circle cx="256" cy="234.7" r="40" fill="#ffcce0" />
+const petal = (
+  <svg viewBox="0 0 24 32" fill="currentColor">
+    <path d="M12 1C18.2 8.3 23 15 21.2 22.3 20 27.3 16.4 31 12 31S4 27.3 2.8 22.3C1 15 5.8 8.3 12 1Z" />
   </svg>
 );
 
@@ -34,17 +33,18 @@ const snowflake = (
 
 const snowball = <div className={styles.snowball} />;
 
-const EFFECTS: Record<Season, { shapes: ReactNode[]; colors: string[]; count: number; spin: number; minSize: number }> = {
-  default: { shapes: [flower], colors: ["var(--primary-color)"], count: 15, spin: 360, minSize: 10 },
+const EFFECTS: Record<Season, { shapes: ReactNode[]; colors: string[]; count: number; spin: number; minSize: number; duration: number }> = {
+  default: { shapes: [petal, heart], colors: ["#f3a9bd", "#f7c7c9", "#fff0e8", "#e9b6c8"], count: 10, spin: 90, minSize: 7, duration: 18 },
   // Hoa đào xen hoa mai
-  tet: { shapes: [blossom], colors: ["#ff8fb8", "#ff6b9e", "#ffc531"], count: 26, spin: 360, minSize: 16 },
-  valentine: { shapes: [heart], colors: ["#ff6b9e", "#ff4d6d", "#ff9fc0"], count: 26, spin: 40, minSize: 16 },
+  tet: { shapes: [blossom], colors: ["#ff8fb8", "#ff6b9e", "#ffc531"], count: 26, spin: 360, minSize: 16, duration: 10 },
+  valentine: { shapes: [heart], colors: ["#ff6b9e", "#ff4d6d", "#ff9fc0"], count: 26, spin: 40, minSize: 16, duration: 10 },
   noel: {
     shapes: [snowflake, snowball, snowball, snowball, snowball],
     colors: ["var(--snow-color)"],
     count: 60,
     spin: 180,
     minSize: 12,
+    duration: 10,
   },
 };
 
@@ -56,7 +56,7 @@ function noise(index: number, salt: number) {
 
 export default async function SeasonalEffect() {
   const season = await getSeason();
-  const { shapes, colors, count, spin, minSize } = EFFECTS[season];
+  const { shapes, colors, count, spin, minSize, duration } = EFFECTS[season];
 
   return (
     <div className={styles.container} data-season={season} aria-hidden="true">
@@ -68,7 +68,7 @@ export default async function SeasonalEffect() {
             left: `${((i + noise(i, 1)) / count) * 100}%`,
             width: `${minSize + noise(i, 2) * 15}px`,
             color: colors[i % colors.length],
-            animationDuration: `${10 + noise(i, 3) * 10}s`,
+            animationDuration: `${duration + noise(i, 3) * duration * 0.65}s`,
             animationDelay: `${noise(i, 4) * -20}s`, // âm để đang rơi sẵn khi mở trang
             "--spin": `${spin}deg`,
             "--drift": `${(noise(i, 5) - 0.5) * 120}px`,

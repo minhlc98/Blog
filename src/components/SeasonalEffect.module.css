@@ -25,6 +25,14 @@
   animation: fall linear infinite;
 }
 
+.container[data-season="default"] .item {
+  opacity: 0.48;
+}
+
+.container[data-season="default"] .item:nth-child(3n) {
+  opacity: 0.28;
+}
+
 .item svg {
   display: block;
   width: 100%;
